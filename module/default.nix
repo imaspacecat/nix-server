@@ -1,9 +1,6 @@
 {
   imports = [
-    ./dev/data.nix
-    ./dev/python.nix
-    ./dev/tools.nix
-
+    ./system/dev.nix
     ./system/maintenance.nix
     ./system/network.nix
     ./system/packages.nix
