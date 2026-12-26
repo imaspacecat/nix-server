@@ -1,7 +1,7 @@
-# relay • headless NixOS 26.05
+# relay • headless NixOS 26.11
 
 Assumes UEFI, NetworkManager (Wi-Fi or Ethernet), and a fresh install. The account is
-spacecat and the timezone is America/Chicago. See the file map below.
+homecat and the timezone is America/Chicago. See the file map below.
 No desktop or CUDA stack is configured. Ryzen microcode updates are enabled.
 Keep the GTX 1660 Super available for local setup, especially if your Ryzen lacks integrated graphics.
 
@@ -30,7 +30,7 @@ Keep the GTX 1660 Super available for local setup, especially if your Ryzen lack
    password when prompted. Reboot from the installed disk.
 4. Log in locally as root. Set a password for sudo and local recovery, then run
 
-       passwd spacecat
+       passwd homecat
        tailscale up
        tailscale ip -4
        ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
@@ -39,7 +39,7 @@ Keep the GTX 1660 Super available for local setup, especially if your Ryzen lack
    using [Tailscale](https://tailscale.com/kb/1017/install). Replace SERVER_IP
    with the printed Tailscale address and compare the fingerprint on first login.
 
-       ssh -i ~/.ssh/relay spacecat@SERVER_IP
+       ssh -i ~/.ssh/relay homecat@SERVER_IP
 
    Keep the console until you have tested sudo and reconnected after a reboot.
    Ordinary OpenSSH accepts keys over tailscale0. Leave router port forwarding off.

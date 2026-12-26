@@ -5,7 +5,7 @@
     AllowHybridSleep = false;
     AllowSuspendThenHibernate = false;
   };
-  services.journald.extraConfig = "SystemMaxUse=1G";
+  services.journald.settings.Journal.SystemMaxUse = "1G";
   nix.gc = {
     automatic = true;
     dates = "weekly";
