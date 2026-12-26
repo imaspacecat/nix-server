@@ -18,11 +18,11 @@ done
 hardware=$(mktemp)
 trap 'rm -f "$hardware"' EXIT
 nixos-generate-config --root /mnt --show-hardware-config > "$hardware"
-install -d "$dest/host/relay"
+install -d "$dest/host/catbox"
 install -m644 flake.nix flake.lock "$dest/"
 cp -R module "$dest/"
 install -m644 host/common.nix "$dest/host/"
-install -m644 host/relay/configuration.nix "$dest/host/relay/"
-install -m644 "$hardware" "$dest/host/relay/hardware-configuration.nix"
-install -m644 "$key" "$dest/host/relay/authorized_keys"
-echo "Review $dest/host/relay/hardware-configuration.nix before installing."
+install -m644 host/catbox/configuration.nix "$dest/host/catbox/"
+install -m644 "$hardware" "$dest/host/catbox/hardware-configuration.nix"
+install -m644 "$key" "$dest/host/catbox/authorized_keys"
+echo "Review $dest/host/catbox/hardware-configuration.nix before installing."

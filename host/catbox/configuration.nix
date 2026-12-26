@@ -10,6 +10,6 @@
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.amd.updateMicrocode = true;
 
-  networking.hostName = "relay";
+  networking.hostName = "catbox";
   users.users.homecat.openssh.authorizedKeys.keyFiles = [ ./authorized_keys ];
 }

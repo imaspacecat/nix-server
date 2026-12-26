@@ -3,7 +3,7 @@
 
   outputs = inputs:
     let
-      host = "relay";
+      host = "catbox";
     in
     {
       nixosConfigurations.${host} = inputs.nixpkgs.lib.nixosSystem {

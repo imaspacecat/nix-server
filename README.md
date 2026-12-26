@@ -1,4 +1,4 @@
-# relay • headless NixOS 26.11
+# catbox • headless NixOS 26.11
 
 Assumes UEFI, NetworkManager (Wi-Fi or Ethernet), and a fresh install. The account is
 homecat and the timezone is America/Chicago. See the file map below.
@@ -8,8 +8,8 @@ Keep the GTX 1660 Super available for local setup, especially if your Ryzen lack
 ## Install
 
 1. Back up the PC. On your client, create a dedicated key with
-   `ssh-keygen -t ed25519 -f ~/.ssh/relay`. Choose a passphrase.
-   Copy only relay.pub and this extracted folder to a USB stick.
+   `ssh-keygen -t ed25519 -f ~/.ssh/catbox`. Choose a passphrase.
+   Copy only catbox.pub and this extracted folder to a USB stick.
 2. Boot the [minimal x86-64 installer](https://nixos.org/download/) in UEFI mode.
    Connect Ethernet. Run `sudo -i` and `lsblk -f`. Follow the
    [NixOS manual](https://nixos.org/manual/nixos/stable/#sec-installation-manual)
@@ -20,9 +20,9 @@ Keep the GTX 1660 Super available for local setup, especially if your Ryzen lack
 3. Mount the USB containing your files (for example at /media), enter the
    extracted nix-server directory and run as root, adjusting the key path.
 
-       bash scripts/stage.sh /media/relay.pub
-       cat /mnt/etc/nixos/host/relay/hardware-configuration.nix
-       nixos-install --flake /mnt/etc/nixos#relay
+       bash scripts/stage.sh /media/catbox.pub
+       cat /mnt/etc/nixos/host/catbox/hardware-configuration.nix
+       nixos-install --flake /mnt/etc/nixos#catbox
 
    The script generates the PC's hardware config and copies your public key.
    Never install the sample hardware file directly. Verify the actual mount
@@ -39,7 +39,7 @@ Keep the GTX 1660 Super available for local setup, especially if your Ryzen lack
    using [Tailscale](https://tailscale.com/kb/1017/install). Replace SERVER_IP
    with the printed Tailscale address and compare the fingerprint on first login.
 
-       ssh -i ~/.ssh/relay homecat@SERVER_IP
+       ssh -i ~/.ssh/catbox homecat@SERVER_IP
 
    Keep the console until you have tested sudo and reconnected after a reboot.
    Ordinary OpenSSH accepts keys over tailscale0. Leave router port forwarding off.
@@ -59,15 +59,15 @@ Keep the GTX 1660 Super available for local setup, especially if your Ryzen lack
   with a root-only source file. Keep data collection separate from trade execution.
 - Set firmware to restore power after AC loss. Consider a UPS.
 - Review updates regularly. From /etc/nixos run `sudo nix flake update`,
-  then `sudo nixos-rebuild test --flake .#relay`. Verify a second SSH session
-  before `sudo nixos-rebuild switch --flake .#relay`. Keep console access handy.
+  then `sudo nixos-rebuild test --flake .#catbox`. Verify a second SSH session
+  before `sudo nixos-rebuild switch --flake .#catbox`. Keep console access handy.
   Use the previous boot generation for recovery. Weekly garbage collection
   removes generations older than 30 days. Back up /etc/nixos separately.
 
 ## Where to edit
 
-- `host/relay/configuration.nix` sets boot, CPU and host settings.
-- `host/relay/authorized_keys` holds public keys, one per line.
+- `host/catbox/configuration.nix` sets boot, CPU and host settings.
+- `host/catbox/authorized_keys` holds public keys, one per line.
 - `host/common.nix` sets the timezone and Nix defaults.
 - `module/default.nix` lists active modules. To add a bot, create
   `module/system/my-bot.nix` and add `./system/my-bot.nix` to imports.
@@ -75,5 +75,5 @@ Keep the GTX 1660 Super available for local setup, especially if your Ryzen lack
   `network.nix` for Tailscale and firewall rules, `ssh.nix` for sshd,
   `user.nix` for account settings and `maintenance.nix` for sleep, logs and GC.
 
-Run `nix build .#nixosConfigurations.relay.config.system.build.toplevel --no-link`
+Run `nix build .#nixosConfigurations.catbox.config.system.build.toplevel --no-link`
 from the flake directory to build without activating.
